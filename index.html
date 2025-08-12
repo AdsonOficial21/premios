@@ -1,0 +1,117 @@
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Quiz Profissional - Ganhe Prêmios!</title>
+<!-- Google Fonts para estética moderna -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Desafio de Perguntas - Ganhe Prêmios!</h1>
+
+<div class="progress-wrapper">
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <div id="porcentagem">0%</div>
+</div>
+
+<div class="quiz-wrapper">
+  <div class="quiz-container" id="quiz"></div>
+
+  <div>
+    <button class="btn" id="confirmBtn">Confirmar Resposta</button>
+    <button class="btn" id="restartBtn">Refazer o Desafio</button>
+    <button class="btn" id="resetarBtn">Resetar Agora</button>
+  </div>
+
+  <div id="resultado"></div>
+</div>
+
+<!-- Mensagem de erro em tela cheia -->
+<div id="mensagemErro">
+  <h2>Você errou! Não desanime!</h2>
+  <div id="encorajamento">Você consegue, tente novamente!</div>
+  <button class="btn" id="fecharMensagem">Tentar Novamente</button>
+</div>
+
+<!-- Tela de raspadinha -->
+<div id="raspadinhaOverlay">
+  <h2>Raspe para ganhar seu prêmio!</h2>
+  <div id="tentativasRestantes">Tentativas restantes: 3</div>
+  <div>
+    <!-- Linhas de raspadinhas, 3 por linha, total 3 linhas -->
+    <div style="display:flex; gap:10px;">
+      <div class="raspagem" data-index="0">?</div>
+      <div class="raspagem" data-index="1">?</div>
+      <div class="raspagem" data-index="2">?</div>
+    </div>
+    <div style="display:flex; gap:10px;">
+      <div class="raspagem" data-index="3">?</div>
+      <div class="raspagem" data-index="4">?</div>
+      <div class="raspagem" data-index="5">?</div>
+    </div>
+    <div style="display:flex; gap:10px;">
+      <div class="raspagem" data-index="6">?</div>
+      <div class="raspagem" data-index="7">?</div>
+      <div class="raspagem" data-index="8">?</div>
+    </div>
+  </div>
+  <!-- Removido o botão "Fechar" aqui -->
+</div>
+
+<!-- Modal Parabéns -->
+<div id="parabensModal" class="modal-container">
+  <div class="modal-content">
+    <h2>Parabéns!</h2>
+    <p>Você completou todas as perguntas com sucesso!</p>
+    <p>Prepare-se para ganhar seu prêmio!</p>
+    <!-- Botão com nova classe chamativa -->
+    <button class="btn botao-premio" id="pegarPremioBtn">Pegar o meu prêmio</button>
+  </div>
+</div>
+
+<!-- Modal da Câmera -->
+<div id="cameraModal" class="modal-container">
+  <div class="modal-content">
+    <h2>Preparando a Câmera</h2>
+    <video id="video" autoplay playsinline></video>
+    <div id="cameraStatus">Aguardando permissão da câmera...</div>
+  </div>
+</div>
+
+<!-- Modal de Destaque do Prêmio -->
+<div id="prizeHighlightModal" class="modal-container">
+  <div class="modal-content">
+    <h2 id="prizeHighlightTitle"></h2>
+    <img id="prizeHighlightImage" src="" alt="Prêmio Ganho" style="max-width: 80%; height: auto; margin: 20px 0; border-radius: 10px;">
+    <p>Parabéns! Você ganhou este prêmio incrível!</p>
+  </div>
+</div>
+
+<!-- Modal de Contato -->
+<div id="contactModal" class="modal-container">
+  <div class="modal-content">
+    <h2>Parabéns! Você ganhou!</h2>
+    <p>Para resgatar seu prêmio, por favor, informe seu melhor e-mail e telefone com DDD.</p>
+    <form id="contactForm">
+      <input type="tel" id="phoneInput" placeholder="Seu telefone com DDD" required />
+      <button type="submit" class="btn">Enviar</button>
+    </form>
+  </div>
+</div>
+
+<!-- Modal de Confirmação de Contato -->
+<div id="confirmationModal" class="modal-container">
+  <div class="modal-content">
+    <h2>Obrigado!</h2>
+    <p>Em breve alguém do nosso suporte irá entrar em contato com você pelo WhatsApp.</p>
+    <button class="btn" id="closeConfirmationModal">Fechar</button>
+  </div>
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>

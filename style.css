@@ -1,0 +1,416 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #000;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+}
+h1 {
+  margin-top: 10px;
+  font-size: 1.8em;
+  text-align: center;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  color: #fff;
+}
+/* Progress Bar */
+.progress-wrapper {
+  width: 100%;
+  max-width: 800px;
+  margin: 15px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* Aqui está a modificação: background verde com efeito */
+.progress-container {
+  flex: 1;
+  height: 18px;
+  background-color: #28a745; /* cor de fundo verde */
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.2); /* efeito de profundidade */
+  border: 2px solid #1c7c28; /* um efeito de borda mais escura */
+}
+/* Efeito de animação para a barra de progresso */
+@keyframes fillProgress {
+  0% { box-shadow: inset 0 0 5px rgba(255,255,255,0.3); }
+  50% { box-shadow: inset 0 0 10px rgba(255,255,255,0.6); }
+  100% { box-shadow: inset 0 0 5px rgba(255,255,255,0.3); }
+}
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  transition: width 0.5s ease;
+  animation: fillProgress 2s infinite alternate;
+}
+#porcentagem {
+  font-size: 1em;
+  min-width: 40px;
+  text-align: right;
+  color: #fff;
+}
+/* Quiz container */
+.quiz-wrapper {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.quiz-container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20px;
+  border-radius: 12px;
+  width: 100%;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  margin-bottom: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+@keyframes destaqueVerdeResposta {
+  0% { background-color: #27ae60; padding: 4px; border-radius: 5px; }
+  50% { background-color: #2ecc71; padding: 4px; border-radius: 5px; }
+  100% { background-color: #2ecc71; padding: 4px; border-radius: 5px; }
+}
+@keyframes destaqueVermelhoResposta {
+  0% { background-color: #f8d7da; padding: 4px; border-radius: 5px; }
+  50% { background-color: #f5c6cb; padding: 4px; border-radius: 5px; }
+  100% { background-color: #f8d7da; padding: 4px; border-radius: 5px; }
+}
+.destacarRespostaVerde {
+  background-color: #2ecc71; 
+  color: #fff;
+  animation: destaqueVerdeResposta 1s ease forwards;
+}
+.destacarRespostaVermelho {
+  background-color: #f8d7da;
+  color: #721c24;
+  animation: destaqueVermelhoResposta 1s ease forwards;
+}
+/* Nova classe para resposta selecionada */
+.selecionada {
+  background-color: #3399ff !important; /* azul claro */
+}
+.question {
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  line-height: 1.3;
+  color: #000;
+}
+.options {
+  margin-bottom: 20px;
+}
+label {
+  display: block;
+  background: #fff;
+  margin: 6px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background 0.3s, transform 0.2s;
+}
+label:hover {
+  background: #f0f0f0;
+  transform: scale(1.02);
+}
+input[type="radio"] {
+  margin-right: 10px;
+}
+.btn {
+  padding: 12px 25px;
+  font-size: 1.1em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 8px;
+  transition: background 0.3s, transform 0.2s;
+}
+#confirmBtn {
+  background-color: #27ae60;
+  color: #fff;
+}
+#confirmBtn:hover {
+  background-color: #219150;
+  transform: scale(1.05);
+}
+#restartBtn {
+  background-color: #2980b9;
+  color: #fff;
+  display: none;
+}
+#restartBtn:hover {
+  background-color: #2471a3;
+  transform: scale(1.05);
+}
+#resetarBtn {
+  background-color: #e67e22;
+  color: #fff;
+  display: none;
+}
+#resetarBtn:hover {
+  background-color: #d35400;
+  transform: scale(1.05);
+}
+
+/* Novo efeito pulsante para o botão "Pegar o meu prêmio" com fundo vermelho */
+@keyframes brilhoVermelho {
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 0, 0, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(255, 0, 0, 1); }
+}
+/* Estilo do botão "Pegar o meu prêmio" com efeito pulsante vermelho */
+.botao-premio {
+  background: linear-gradient(45deg, #ff6f61, #ff4757, #ff6f61);
+  background-size: 600% 600%;
+  color: #fff;
+  font-size: 1.2em;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255, 87, 34, 0.8);
+  /* Adicione a animação pulsante vermelho aqui */
+  animation: efeitoBotaoAnim 2s infinite alternate, brilhoVermelho 1.5s infinite;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Mensagem de erro em tela cheia */
+#mensagemErro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 1.5em;
+  text-align: center;
+  padding: 15px;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+#mensagemErro.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+#mensagemErro h2 {
+  margin-bottom: 15px;
+}
+#encorajamento {
+  margin-top: 15px;
+  margin-bottom: 15px; /* maior espaço abaixo */
+  font-weight: bold; /* deixá-la em negrito */
+  font-size: 1.2em;
+}
+/* Efeito pulsante para o botão "Tentar Novamente" na mensagem */
+#fecharMensagem {
+  margin-top: 15px;
+}
+/* Classe para animação pulsante contínua no botão */
+.pulsar {
+  animation: pulsar 1.5s infinite;
+}
+@keyframes pulsar {
+  0% { transform: scale(1); box-shadow: 0 0 8px rgba(255,255,255,0.7); }
+  50% { transform: scale(1.1); box-shadow: 0 0 15px rgba(255,255,255,1); }
+  100% { transform: scale(1); box-shadow: 0 0 8px rgba(255,255,255,0.7); }
+}
+
+/* Estilos da raspadinha overlay, agora maior, cor sólida, 3x3 */
+#raspadinhaOverlay {
+  display: none; /* será ativado via JS */
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: #222; /* cor sólida */
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 15px;
+}
+
+#raspadinhaOverlay h2 {
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+#tentativasRestantes {
+  color: #fff;
+  font-size: 1em;
+  margin-bottom: 10px;
+}
+
+/* Organiza as raspadinhas em 3 linhas, 3 por linha */
+#raspadinhaOverlay > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 380px;
+  align-items: center;
+}
+
+#raspadinhaOverlay > div > div {
+  display: flex;
+  gap: 8px;
+}
+
+/* Raspadinhas maiores, 100x100px, fonte maior */
+.raspagem {
+  width: 100px;
+  height: 100px;
+  background-color: #ccc;
+  border-radius: 6px;
+  display: flex; justify-content: center; align-items: center;
+  font-size: 1.3em;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+.raspagem:hover {
+  background-color: #bbb;
+  transform: scale(1.05);
+}
+
+/* Estilo do modal parabéns com fundo sólido e cobrindo toda a tela */
+.modal-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #1abc9c; /* cor sólida */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.modal-container.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal-content {
+  background: linear-gradient(135deg, #ff7e5f, #feb47b);
+  padding: 30px 25px;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 350px;
+  width: 90%;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+  color: #fff;
+  animation: popIn 0.3s ease;
+}
+@keyframes popIn {
+  0% { transform: scale(0.8); }
+  100% { transform: scale(1); }
+}
+#parabensModal h2 {
+  font-size: 1.8em;
+  margin-bottom: 10px;
+}
+#parabensModal p {
+  font-size: 1em;
+  margin-bottom: 15px;
+}
+/* Efeito chamativo para o botão "Pegar o meu prêmio" */
+.efeito-botao {
+  background: linear-gradient(45deg, #ff6f61, #ffcc70, #6a82fb);
+  background-size: 600% 600%;
+  color: #fff;
+  font-size: 1.2em;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+  animation: efeitoBotaoAnim 2s infinite alternate;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Estilos para o Modal da Câmera */
+#cameraModal {
+  display: none; /* Oculta o modal da câmera por padrão */
+}
+
+#cameraModal.show {
+  display: flex; /* Mostra o modal da câmera quando a classe 'show' é adicionada */
+}
+
+#cameraModal .modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px;
+}
+
+#cameraModal video {
+  display: block;
+  margin: 8px auto;
+  max-width: 100%; /* Para ser responsivo dentro do modal */
+  width: 250px; /* Largura fixa para a câmera */
+  height: auto;
+  border-radius: 8px;
+  background-color: black; /* Fundo preto para a área do vídeo */
+}
+
+#cameraModal #cameraStatus {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #fff;
+  font-size: 0.9em;
+}
+
+/* Estilos para o Modal de Contato e Confirmação */
+#contactModal .modal-content,
+#confirmationModal .modal-content,
+#prizeHighlightModal .modal-content {
+  background: linear-gradient(135deg, #6a82fb, #fc5c7d);
+  color: #fff;
+}
+
+#contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+#contactForm input {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.9em;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #333;
+}
+
+#contactForm button {
+  background-color: #27ae60;
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 6px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#contactForm button:hover {
+  background-color: #219150;
+}
